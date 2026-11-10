@@ -4,7 +4,7 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.Eradicate
 {
-    [Program("Eradicate", "Top down zombie survival.", "", false, true)]
+    [Program("Eradicate", "Top down zombie survival.", "Spider Solitaire", false, true, true)]
     partial class EradicateDemo : IProgram
     {
         [Parameter]
