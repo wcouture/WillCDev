@@ -24,7 +24,64 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="ProjectDemos\" />
+    <Folder Include="wwwroot\ProjectDemos\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="wwwroot\ProjectDemos\eradicate\Build\UnityLoader.js" />
+    <None Include="wwwroot\ProjectDemos\eradicate\Build\WebGL.data.unityweb" />
+    <None Include="wwwroot\ProjectDemos\eradicate\Build\WebGL.wasm.code.unityweb" />
+    <None Include="wwwroot\ProjectDemos\eradicate\Build\WebGL.wasm.framework.unityweb" />
+    <None Include="wwwroot\ProjectDemos\eradicate\index.html" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\favicon.ico" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\fullscreen.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressEmpty.Dark.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressEmpty.Light.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressFull.Dark.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressFull.Light.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressLogo.Dark.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\progressLogo.Light.png" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\style.css" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\UnityProgress.js" />
+    <None Include="wwwroot\ProjectDemos\eradicate\TemplateData\webgl-logo.png" />
+    <None Include="wwwroot\ProjectDemos\foxjump\Build\foxJumpWebGL.data.unityweb" />
+    <None Include="wwwroot\ProjectDemos\foxjump\Build\foxJumpWebGL.wasm.code.unityweb" />
+    <None Include="wwwroot\ProjectDemos\foxjump\Build\foxJumpWebGL.wasm.framework.unityweb" />
+    <None Include="wwwroot\ProjectDemos\foxjump\Build\UnityLoader.js" />
+    <None Include="wwwroot\ProjectDemos\foxjump\debug.log" />
+    <None Include="wwwroot\ProjectDemos\foxjump\index.html" />
+    <None Include="wwwroot\ProjectDemos\innoculation\Build\innoculation.data" />
+    <None Include="wwwroot\ProjectDemos\innoculation\Build\innoculation.framework.js" />
+    <None Include="wwwroot\ProjectDemos\innoculation\Build\innoculation.loader.js" />
+    <None Include="wwwroot\ProjectDemos\innoculation\Build\innoculation.wasm" />
+    <None Include="wwwroot\ProjectDemos\innoculation\index.html" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\favicon.ico" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\fullscreen-button.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\MemoryProfiler.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\progress-bar-empty-dark.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\progress-bar-empty-light.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\progress-bar-full-dark.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\progress-bar-full-light.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\style.css" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\unity-logo-dark.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\unity-logo-light.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\webgl-logo.png" />
+    <None Include="wwwroot\ProjectDemos\innoculation\TemplateData\webmemd-icon.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\Build\vrazyeights.data" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\Build\vrazyeights.framework.js" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\Build\vrazyeights.loader.js" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\Build\vrazyeights.wasm" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\index.html" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\favicon.ico" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\fullscreen-button.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\progress-bar-empty-dark.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\progress-bar-empty-light.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\progress-bar-full-dark.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\progress-bar-full-light.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\style.css" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\unity-logo-dark.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\unity-logo-light.png" />
+    <None Include="wwwroot\ProjectDemos\vrazyeights\TemplateData\webgl-logo.png" />
   </ItemGroup>
 
 </Project>
