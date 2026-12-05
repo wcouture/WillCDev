@@ -1,10 +1,6 @@
 using WillCDev.Components;
 using WillCDev.Extensions;
 using WillCDev.Services;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.AspNetCore.Components.Authorization;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
 builder.Host.UseSystemd();
@@ -91,12 +87,27 @@ using (var scope = app.Services.CreateScope())
             attemptCount++;
             if (attemptCount >= 5)
             {
-                // Environment.Exit(1);
-                // return;
-                break;
+                Environment.Exit(1);
+                return;
             }
             // Optionally, add a delay before retrying
             Thread.Sleep(1000);
+        }
+    }
+
+    if (databaseInitialized)
+    {
+        // Check if guest account exists and create it if necessary
+        var db = scope.ServiceProvider.GetRequiredService<AuthDbContext>();
+        if (!db.Users.Any(u => u.Username == "guest"))
+        {
+            Console.WriteLine("Creating guest account...");
+            db.Users.Add(new User
+            {
+                Username = "guest",
+                PasswordHash = "guest"
+            });
+            db.SaveChanges();
         }
     }
 
