@@ -1,6 +1,6 @@
 services:
   app:
-    image: willcdev:latest
+    image: willc-dev:latest
     ports:
       - "8080:8080"
     environment:

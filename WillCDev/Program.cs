@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Host.UseSystemd();
 
 // Add DbContext with MySQL
 var mode = builder.Configuration.GetConnectionString("Mode") ?? string.Empty;
