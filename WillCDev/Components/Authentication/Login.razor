@@ -40,6 +40,7 @@
                 <div class="xp-actions">
                     <button type="button" class="xp-button primary" @onclick="HandleLogin">Login</button>
                     <button type="button" class="xp-button primary" @onclick="HandleRegister">Register</button>
+                    <button type="button" class="xp-button secondary" @onclick="HandleGuest">Guest</button>
                 </div>
             </div>
         </div>
@@ -98,5 +99,13 @@
     {
         if (firstRender && await AuthService.IsAuthenticated())
             NavigationManager.NavigateTo("/", true);
+    }
+
+    private async Task HandleGuest()
+    {
+        this.username = "guest";
+        this.password = "guest";
+
+        await HandleLogin();
     }
 }
