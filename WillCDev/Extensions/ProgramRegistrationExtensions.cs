@@ -10,6 +10,27 @@ namespace WillCDev.Extensions
 {
     public static class ProgramRegistrationExtensions
     {
+        private static void RegisterProgram(ref ProgramRegistry registry, ProgramAttribute attribute, Type type)
+        {
+            // We have a class marked as a program
+            ShrinkWindowAttribute? shrinkWindow = type.GetCustomAttribute<ShrinkWindowAttribute>();
+            CustomFrameSizeAttribute? customFrameSizeAttribute = type.GetCustomAttribute<CustomFrameSizeAttribute>();
+
+            if (shrinkWindow != null)
+            {
+                // program marked with shrink window attribute, set the property to true
+                attribute.SetShrinkWindowOnLoad(true);
+            }
+            else if (customFrameSizeAttribute != null)
+            {
+                // program marked with custom frame size attribute, set the properties accordingly
+                attribute.SetWindowSize(customFrameSizeAttribute.Width, customFrameSizeAttribute.Height);
+            }
+
+            attribute.SetComponentType(type);
+            registry.Register(attribute);
+        }
+
         public static void RegisterProgramsFromAssembly(this IServiceCollection services, IConfiguration configuration)
         {
             var registry = new ProgramRegistry();
@@ -20,8 +41,7 @@ namespace WillCDev.Extensions
                 var attribute = type.GetCustomAttribute<ProgramAttribute>();
                 if (attribute != null)
                 {
-                    attribute.ComponentType = type;
-                    registry.Register(attribute);
+                    RegisterProgram(ref registry, attribute, type);
                 }
             }
 
@@ -35,19 +55,19 @@ namespace WillCDev.Extensions
             if (!Directory.Exists(programPath))
             {
                 Directory.CreateDirectory(programPath);
-            }
-
-            var files = Directory.GetFiles(programPath, "*.dll");
-            foreach (var file in files)
+            } else
             {
-                var programAssembly = Assembly.LoadFrom(file);
-                foreach (var type in programAssembly.GetTypes().Where(t => typeof(ComponentBase).IsAssignableFrom(t)))
+                var files = Directory.GetFiles(programPath, "*.dll");
+                foreach (var file in files)
                 {
-                    var attribute = type.GetCustomAttribute<ProgramAttribute>();
-                    if (attribute != null)
+                    var programAssembly = Assembly.LoadFrom(file);
+                    foreach (var type in programAssembly.GetTypes().Where(t => typeof(ComponentBase).IsAssignableFrom(t)))
                     {
-                        attribute.ComponentType = type;
-                        registry.Register(attribute);
+                        var attribute = type.GetCustomAttribute<ProgramAttribute>();
+                        if (attribute != null)
+                        {
+                            RegisterProgram(ref registry, attribute, type);
+                        }
                     }
                 }
             }

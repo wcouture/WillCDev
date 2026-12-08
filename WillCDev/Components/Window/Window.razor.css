@@ -14,7 +14,7 @@
     flex-direction: column;
     z-index: 1000;
 }
-    .window-frame.start, .window-frame.init, .window-frame.start .window-body {
+    .window-frame.start, .window-frame.init, .window-frame.init-min, .window-frame.start .window-body {
         transition: var(--window-animation-speed);
     }
 
@@ -23,7 +23,7 @@
         height: 50dvh;
     }
 
-    .window-frame.init.shrunken {
+    .window-frame.init-min {
         height: min-content;
         width: min-content;
     }

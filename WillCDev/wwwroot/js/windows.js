@@ -37,19 +37,19 @@ function FocusElement(elementId) {
     $("#" + elementId).focus();
 }
 
-function ShrinkWindow(elementId) {
-    let element = $("#" + elementId);
+// function ShrinkWindow(elementId) {
+//     let element = $("#" + elementId);
     
-    var transitionAnimation = $(element).css('transition').split(' ')[0].replace('s', '');
-    let animationTime = parseFloat(transitionAnimation) * 1000
+//     var transitionAnimation = $(element).css('transition').split(' ')[0].replace('s', '');
+//     let animationTime = parseFloat(transitionAnimation) * 1000
 
-    setTimeout(() => {
-        element.css("height", "min-content");
+//     setTimeout(() => {
+//         element.css("height", "min-content");
     
-        let width = element[0].getBoundingClientRect().width;
-        let height = element[0].getBoundingClientRect().height;
+//         let width = element[0].getBoundingClientRect().width;
+//         let height = element[0].getBoundingClientRect().height;
     
-        element.css("width", width);
-        element.css("height", height);
-    }, animationTime);
-}
+//         element.css("width", width);
+//         element.css("height", height);
+//     }, animationTime);
+// }

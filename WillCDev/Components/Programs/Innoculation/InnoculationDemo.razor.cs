@@ -4,7 +4,8 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.Innoculation
 {
-    [Program("Innoculation", "Protect the patient from waves of diseases.", "Alert", false, true, true)]
+    [ShrinkWindow]
+    [Program("Innoculation", "Protect the patient from waves of diseases.", "Alert")]
     partial class InnoculationDemo : IProgram
     {
         [Parameter]

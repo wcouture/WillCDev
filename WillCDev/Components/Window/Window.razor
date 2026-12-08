@@ -72,18 +72,13 @@
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
         await EnsureWindowInitialized();
-
-        if (firstRender && ProgramAttribute?.ShrinkWindowOnLoad == true)
-        {
-            await JS.InvokeVoidAsync("ShrinkWindow", WindowSetting?.ID);
-        }
     }
 
     private async Task EnsureWindowInitialized()
     {
         if (WindowSetting != null && !isWindowOpen)
         {
-            await JS.InvokeVoidAsync("OpenWindow", WindowSetting?.ID, WindowSetting?.WindowTitle, ProgramAttribute?.ShrinkWindowOnLoad == true);
+            await JS.InvokeVoidAsync("OpenWindow", WindowSetting?.ID, WindowSetting?.WindowTitle, ProgramAttribute?.ShrinkWindowOnLoad);
             isWindowOpen = true;
         }
         else if (WindowSetting == null)

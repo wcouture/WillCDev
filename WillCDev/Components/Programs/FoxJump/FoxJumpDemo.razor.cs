@@ -4,7 +4,8 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.FoxJump
 {
-    [Program("Fox Jump", "Jump through the clouds with Foxy.", "MSN", false, true, true)]
+    [ShrinkWindow]
+    [Program("Fox Jump", "Jump through the clouds with Foxy.", "MSN")]
     partial class FoxJumpDemo : IProgram
     {
         [Parameter]

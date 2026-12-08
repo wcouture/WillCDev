@@ -4,7 +4,8 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.AboutMe
 {
-    [Program("About Me", iconName: "Fax Sender Information", shrinkWindowOnLoad: true)]
+    [ShrinkWindow]
+    [Program("About Me", iconName: "Fax Sender Information")]
     public partial class AboutMe : IProgram
     {
         [Parameter]

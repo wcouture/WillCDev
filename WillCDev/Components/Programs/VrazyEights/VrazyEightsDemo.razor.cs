@@ -4,7 +4,8 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.VrazyEights
 {
-    [Program("Vrazy Eights", "Crazy eights with a twist.", "Connection Manager", false, true, true)]
+    [ShrinkWindow]
+    [Program("Vrazy Eights", "Crazy eights with a twist.", "Connection Manager")]
     partial class VrazyEightsDemo : IProgram
     {
         [Parameter]

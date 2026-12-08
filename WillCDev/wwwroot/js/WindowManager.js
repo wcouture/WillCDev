@@ -30,31 +30,43 @@ class WindowManager {
                 this.bringWindowToFront(id);
             });
     
-            if (shrunken) {
-                console.log("Window is shrunken");
-            }
-    
             // Create a new WindowInstance and add it to the list of managed windows
             const windowInstance = new WindowInstance(id, title, windowElement);
             this.windows.push(windowInstance);
     
             // Animate the window from the "start" state to its initial size and position
             windowElement.removeClass("start");
-            windowElement.addClass("init");
             if (shrunken) {
-                windowElement.addClass("shrunken");
+                console.log("Shrunken window detected, adding init-min class");
+                windowElement.addClass("init-min");
+            } else {
+                windowElement.addClass("init");
             }
+
             var transitionAnimation = windowElement.css('transition').split(' ')[0].replace('s', '');
             let animationTime = parseFloat(transitionAnimation) * 1000
+            console.log("Animation Time: ", animationTime)
     
             setTimeout(() => {
                 let elmnt = windowElement[0].getBoundingClientRect();
                 let width = elmnt.width;
                 let height = elmnt.height;
-                
+
+
+                console.log("Done animating")
+                console.log("width = ", width)
+                console.log("height = ", height)
+
                 windowElement.css('width', width);
                 windowElement.css('height', height);
-                windowElement.removeClass("init");
+
+                if (windowElement.hasClass("init")) {
+                    windowElement.removeClass("init");
+                }
+                else if (windowElement.hasClass("init-min")) {
+                    windowElement.removeClass("init-min");
+                }
+
             }, animationTime);
 
         } catch (error) {

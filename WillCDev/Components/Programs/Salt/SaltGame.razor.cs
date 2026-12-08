@@ -4,7 +4,8 @@ using Shared.Models;
 
 namespace WillCDev.Components.Programs.Salt
 {
-    [Program("Salt Game", iconName: "Registry Editor", shrinkWindowOnLoad: true)]
+    [ShrinkWindow]
+    [Program("Salt Game", iconName: "Registry Editor")]
     public partial class SaltGame : IProgram
     {
         [Parameter]
